@@ -23,37 +23,29 @@ tests:
           accelerator="gpu-primary"}
         values: '0+90x20'
       - series: >-
-          vllm:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
-          model_name="v"}
+          llamacpp:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
+          guest="v"}
         values: '0+15x20'
       - series: >-
-          vllm:spec_decode_num_draft_tokens_total{job="llm_gpu_engine",
-          model_name="v"}
+          llamacpp:spec_decode_num_draft_tokens_total{job="llm_gpu_engine",
+          guest="v"}
         values: '0+30x20'
       - series: >-
-          vllm:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
-          model_name="v",accelerator="gpu-primary"}
+          llamacpp:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
+          guest="v",accelerator="gpu-primary"}
         values: '0+90x20'
       - series: >-
-          vllm:spec_decode_num_draft_tokens_total{job="llm_gpu_engine",
-          model_name="v",accelerator="gpu-primary"}
+          llamacpp:spec_decode_num_draft_tokens_total{job="llm_gpu_engine",
+          guest="v",accelerator="gpu-primary"}
         values: '0+90x20'
       - series: >-
           llamacpp:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
-          model_name="l"}
+          guest="l",accelerator="gpu-secondary"}
         values: '0+30x20'
       - series: >-
           llamacpp:spec_decode_num_draft_tokens_total{job="llm_gpu_engine",
-          model_name="l"}
+          guest="l",accelerator="gpu-secondary"}
         values: '0+60x20'
-      - series: >-
-          llamacpp:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
-          model_name="l",accelerator="gpu-primary"}
-        values: '0+60x20'
-      - series: >-
-          llamacpp:spec_decode_num_draft_tokens_total{job="llm_gpu_engine",
-          model_name="l",accelerator="gpu-primary"}
-        values: '0+90x20'
       - series: >-
           vllm:prefix_cache_hits_total{job="other",model_name="v"}
         values: '0+1500x20'
@@ -69,18 +61,13 @@ tests:
         eval_time: 5m
         exp_samples:
           - labels: >-
-              llm:spec_decode_acceptance:ratio5m{backend="vllm",
-              accelerator="gpu-primary",model="v"}
+              llm:spec_decode_acceptance:ratio5m{backend="llamacpp",
+              accelerator="gpu-primary"}
             value: 0.875
           - labels: >-
               llm:spec_decode_acceptance:ratio5m{backend="llamacpp",
-              accelerator="gpu-secondary",model="l"}
+              accelerator="gpu-secondary"}
             value: 0.5
-          - labels: >-
-              llm:spec_decode_acceptance:ratio5m{backend="llamacpp",
-              accelerator="gpu-primary",model="l"}
-            value: 0.6666666666666666
-
   - name: zero denominators and absent draft counters remain absent
     interval: 15s
     input_series:
@@ -91,24 +78,16 @@ tests:
           vllm:prefix_cache_queries_total{job="llm_gpu_engine",model_name="idle"}
         values: '0x20'
       - series: >-
-          vllm:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
-          model_name="idle"}
-        values: '0x20'
-      - series: >-
-          vllm:spec_decode_num_draft_tokens_total{job="llm_gpu_engine",
-          model_name="idle"}
-        values: '0x20'
-      - series: >-
           llamacpp:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
-          model_name="idle"}
+          guest="idle"}
         values: '0x20'
       - series: >-
           llamacpp:spec_decode_num_draft_tokens_total{job="llm_gpu_engine",
-          model_name="idle"}
+          guest="idle"}
         values: '0x20'
       - series: >-
           llamacpp:spec_decode_num_accepted_tokens_total{job="llm_gpu_engine",
-          model_name="missing"}
+          guest="missing",accelerator="gpu-secondary"}
         values: '0+15x20'
     promql_expr_test:
       - expr: llm:prefix_cache_hit:ratio5m

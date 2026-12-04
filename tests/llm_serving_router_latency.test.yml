@@ -10,29 +10,29 @@ tests:
     input_series:
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",api_key_alias="a",le="2.5"}
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",api_key_alias="a",le="2.5"}
         values: '0+15x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",api_key_alias="a",le="5"}
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",api_key_alias="a",le="5"}
         values: '0+30x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",api_key_alias="a",le="+Inf"}
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",api_key_alias="a",le="+Inf"}
         values: '0+30x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",accelerator="mac-primary",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",accelerator="mac-primary",
           api_key_alias="b",le="2.5"}
         values: '0+45x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",accelerator="mac-primary",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",accelerator="mac-primary",
           api_key_alias="b",le="5"}
         values: '0+45x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",accelerator="mac-primary",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",accelerator="mac-primary",
           api_key_alias="b",le="+Inf"}
         values: '0+45x20'
       - series: >-
@@ -49,17 +49,17 @@ tests:
         values: '0+30x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",le="+Inf",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",le="+Inf",
           api_provider="hosted_vllm"}
         values: '0+1500x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",le="+Inf",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",le="+Inf",
           team="litellm-internal-health-check"}
         values: '0+1500x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="other",
-          model="mlx-community/Qwen3.8-27B-4bit",le="+Inf"}
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",le="+Inf"}
         values: '0+1500x20'
       - series: >-
           litellm_request_total_latency_metric_bucket{job="llm_router",
@@ -79,21 +79,21 @@ tests:
         exp_samples:
           - labels: >-
               llm:ttft_seconds:p50_5m{backend="router",
-              accelerator="mac-primary",model="mlx-community/Qwen3.8-27B-4bit"}
+              accelerator="mac-primary",model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
             value: 1.5625
       - expr: llm:ttft_seconds:p95_5m
         eval_time: 5m
         exp_samples:
           - labels: >-
               llm:ttft_seconds:p95_5m{backend="router",
-              accelerator="mac-primary",model="mlx-community/Qwen3.8-27B-4bit"}
+              accelerator="mac-primary",model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
             value: 4.375
       - expr: llm:ttft_seconds:p99_5m
         eval_time: 5m
         exp_samples:
           - labels: >-
               llm:ttft_seconds:p99_5m{backend="router",
-              accelerator="mac-primary",model="mlx-community/Qwen3.8-27B-4bit"}
+              accelerator="mac-primary",model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
             value: 4.875
       - expr: llm:e2e_seconds:p50
         eval_time: 5m
@@ -116,22 +116,22 @@ tests:
     input_series:
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",accelerator="mac-secondary",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",accelerator="mac-secondary",
           le="1"}
         values: '0+15x20'
       - series: >-
           litellm_llm_api_time_to_first_token_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",accelerator="mac-secondary",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",accelerator="mac-secondary",
           le="+Inf"}
         values: '0+15x20'
       - series: >-
           litellm_request_total_latency_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",accelerator="mac-secondary",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",accelerator="mac-secondary",
           le="5"}
         values: '0+15x20'
       - series: >-
           litellm_request_total_latency_metric_bucket{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",accelerator="mac-secondary",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",accelerator="mac-secondary",
           le="+Inf"}
         values: '0+15x20'
     promql_expr_test:
@@ -140,12 +140,12 @@ tests:
         exp_samples:
           - labels: >-
               llm:ttft_seconds:p95_5m{backend="router",
-              accelerator="mac-secondary",model="mlx-community/Qwen3.8-27B-4bit"}
+              accelerator="mac-secondary",model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
             value: 0.95
       - expr: llm:e2e_seconds:p95
         eval_time: 5m
         exp_samples:
           - labels: >-
               llm:e2e_seconds:p95{backend="router",accelerator="mac-secondary",
-              model="mlx-community/Qwen3.8-27B-4bit"}
+              model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
             value: 4.75

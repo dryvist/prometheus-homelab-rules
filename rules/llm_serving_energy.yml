@@ -1,31 +1,18 @@
 ---
 # Power is hardware-wide: accelerator is its only truthful identity label.
-# Efficiency retains backend/model and uses the whole accelerator's mean power;
-# concurrent models share that denominator, rather than each claiming its power.
+# Efficiency retains backend/accelerator and uses the whole accelerator's mean power;
+# router rows retain model labels, while concurrent engines share the denominator.
 groups:
   - name: llm-serving-energy
     interval: 15s
     rules:
       - record: llm:decode_tokens_per_second:rate5m
         expr: |
-          sum by (accelerator, model) (
-            label_replace(label_replace(label_join(
-              rate(vllm:generation_tokens_total{job="llm_gpu_engine"}[5m]),
-              "source_accelerator", "", "accelerator"),
-              "model", "$1", "model_name", "(.+)"),
-              "accelerator", "gpu-primary", "accelerator", "^$")
-          )
-        labels:
-          backend: vllm
-
-      - record: llm:decode_tokens_per_second:rate5m
-        expr: |
-          sum by (accelerator, model) (
-            label_replace(label_replace(label_join(
+          sum by (accelerator) (
+            label_replace(label_join(
               rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine"}[5m]),
               "source_accelerator", "", "accelerator"),
-              "model", "$1", "model_name", "(.+)"),
-              "accelerator", "gpu-secondary", "accelerator", "^$")
+              "accelerator", "gpu-primary", "accelerator", "^$")
           )
         labels:
           backend: llamacpp
@@ -39,7 +26,7 @@ groups:
                 team!="litellm-internal-health-check"
               }[5m]), "mapping", ";", "accelerator", "model"),
               "accelerator", "mac-primary", "mapping",
-              "^;mlx-community/Qwen3[.]8-27B-4bit$")
+              "^;mlx-community/Qwen4-35B-A3B-oQ6e-mtp$")
           )
         labels:
           backend: router

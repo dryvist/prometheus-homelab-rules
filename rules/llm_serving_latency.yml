@@ -143,7 +143,7 @@ groups:
                 team!="litellm-internal-health-check"
               }[5m]), "mapping", ";", "accelerator", "model"),
               "accelerator", "mac-primary", "mapping",
-              "^;mlx-community/Qwen3[.]8-27B-4bit$")
+              "^;mlx-community/Qwen4-35B-A3B-oQ6e-mtp$")
           ))
         labels:
           backend: router
@@ -157,7 +157,7 @@ groups:
                 team!="litellm-internal-health-check"
               }[5m]), "mapping", ";", "accelerator", "model"),
               "accelerator", "mac-primary", "mapping",
-              "^;mlx-community/Qwen3[.]8-27B-4bit$")
+              "^;mlx-community/Qwen4-35B-A3B-oQ6e-mtp$")
           ))
         labels:
           backend: router
@@ -171,7 +171,7 @@ groups:
                 team!="litellm-internal-health-check"
               }[5m]), "mapping", ";", "accelerator", "model"),
               "accelerator", "mac-primary", "mapping",
-              "^;mlx-community/Qwen3[.]8-27B-4bit$")
+              "^;mlx-community/Qwen4-35B-A3B-oQ6e-mtp$")
           ))
         labels:
           backend: router
@@ -185,7 +185,7 @@ groups:
                 team!="litellm-internal-health-check"
               }[5m]), "mapping", ";", "accelerator", "model"),
               "accelerator", "mac-primary", "mapping",
-              "^;mlx-community/Qwen3[.]8-27B-4bit$")
+              "^;mlx-community/Qwen4-35B-A3B-oQ6e-mtp$")
           ))
         labels:
           backend: router
@@ -199,7 +199,7 @@ groups:
                 team!="litellm-internal-health-check"
               }[5m]), "mapping", ";", "accelerator", "model"),
               "accelerator", "mac-primary", "mapping",
-              "^;mlx-community/Qwen3[.]8-27B-4bit$")
+              "^;mlx-community/Qwen4-35B-A3B-oQ6e-mtp$")
           ))
         labels:
           backend: router
@@ -213,7 +213,7 @@ groups:
                 team!="litellm-internal-health-check"
               }[5m]), "mapping", ";", "accelerator", "model"),
               "accelerator", "mac-primary", "mapping",
-              "^;mlx-community/Qwen3[.]8-27B-4bit$")
+              "^;mlx-community/Qwen4-35B-A3B-oQ6e-mtp$")
           ))
         labels:
           backend: router
