@@ -9,34 +9,36 @@ tests:
     interval: 15s
     input_series:
       - series: >-
-          vllm:generation_tokens_total{job="llm_gpu_engine",model_name="v",
+          llamacpp:tokens_predicted_total{job="llm_gpu_engine",guest="v",
           instance="a"}
         values: '0+30x20'
       - series: >-
-          vllm:generation_tokens_total{job="llm_gpu_engine",model_name="v",
+          llamacpp:tokens_predicted_total{job="llm_gpu_engine",guest="v",
           accelerator="gpu-primary",instance="b"}
         values: '0+60x20'
       - series: >-
-          vllm:generation_tokens_total{job="llm_gpu_engine",model_name="v",
+          llamacpp:tokens_predicted_total{job="llm_gpu_engine",guest="v",
           accelerator="gpu-secondary"}
         values: '0+15x20'
       - series: >-
-          llamacpp:tokens_predicted_total{job="llm_gpu_engine",model_name="l"}
+          llamacpp:tokens_predicted_total{job="llm_gpu_engine",guest="l",
+          accelerator="gpu-secondary"}
         values: '0+15x20'
       - series: >-
-          llamacpp:tokens_predicted_total{job="llm_gpu_engine",model_name="l",
+          llamacpp:tokens_predicted_total{job="llm_gpu_engine",guest="l",
           accelerator="gpu-primary"}
         values: '0+45x20'
       - series: >-
-          vllm:prompt_tokens_total{job="llm_gpu_engine",model_name="v",
+          llamacpp:prompt_tokens_total{job="llm_gpu_engine",guest="v",
           instance="a"}
         values: '0+150x20'
       - series: >-
-          vllm:prompt_tokens_total{job="llm_gpu_engine",model_name="v",
+          llamacpp:prompt_tokens_total{job="llm_gpu_engine",guest="v",
           accelerator="gpu-primary",instance="b"}
         values: '0+300x20'
       - series: >-
-          llamacpp:prompt_tokens_total{job="llm_gpu_engine",model_name="l"}
+          llamacpp:prompt_tokens_total{job="llm_gpu_engine",guest="l",
+          accelerator="gpu-secondary"}
         values: '0+30x20'
       - series: >-
           litellm_output_tokens_metric_total{job="llm_router",model="cloud",
@@ -48,11 +50,11 @@ tests:
         values: '0+15x20'
       - series: >-
           litellm_output_tokens_metric_total{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit"}
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
         values: '0+60x20'
       - series: >-
           litellm_output_tokens_metric_total{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",accelerator="mac-secondary"}
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",accelerator="mac-secondary"}
         values: '0+120x20'
       - series: >-
           litellm_output_tokens_metric_total{job="llm_router",model="v",
@@ -60,18 +62,18 @@ tests:
         values: '0+1500x20'
       - series: >-
           litellm_output_tokens_metric_total{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit",
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp",
           team="litellm-internal-health-check"}
         values: '0+1500x20'
       - series: >-
-          vllm:generation_tokens_total{job="other",model_name="v"}
+          llamacpp:tokens_predicted_total{job="other",guest="v"}
         values: '0+1500x20'
       - series: >-
           litellm_input_tokens_metric_total{job="llm_router",model="cloud"}
         values: '0+150x20'
       - series: >-
           litellm_input_tokens_metric_total{job="llm_router",
-          model="mlx-community/Qwen3.8-27B-4bit"}
+          model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
         values: '0+30x20'
       - series: >-
           litellm_input_tokens_metric_total{job="llm_router",model="v",
@@ -86,71 +88,64 @@ tests:
         eval_time: 5m
         exp_samples:
           - labels: >-
-              llm:decode_tokens_per_second:rate1m{backend="vllm",
-              accelerator="gpu-primary",model="v"}
-            value: 6
-          - labels: >-
-              llm:decode_tokens_per_second:rate1m{backend="vllm",
-              accelerator="gpu-secondary",model="v"}
-            value: 1
+              llm:decode_tokens_per_second:rate1m{backend="llamacpp",
+              accelerator="gpu-primary"}
+            value: 9
           - labels: >-
               llm:decode_tokens_per_second:rate1m{backend="llamacpp",
-              accelerator="gpu-secondary",model="l"}
-            value: 1
-          - labels: >-
-              llm:decode_tokens_per_second:rate1m{backend="llamacpp",
-              accelerator="gpu-primary",model="l"}
-            value: 3
+              accelerator="gpu-secondary"}
+            value: 2
           - labels: >-
               llm:decode_tokens_per_second:rate1m{backend="router",model="cloud"}
             value: 4
           - labels: >-
               llm:decode_tokens_per_second:rate1m{backend="router",
-              accelerator="mac-primary",model="mlx-community/Qwen3.8-27B-4bit"}
+              accelerator="mac-primary",model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
             value: 4
           - labels: >-
               llm:decode_tokens_per_second:rate1m{backend="router",
-              accelerator="mac-secondary",model="mlx-community/Qwen3.8-27B-4bit"}
+              accelerator="mac-secondary",model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
             value: 8
       - expr: llm:prefill_tokens_per_second:rate1m
         eval_time: 5m
         exp_samples:
           - labels: >-
-              llm:prefill_tokens_per_second:rate1m{backend="vllm",
-              accelerator="gpu-primary",model="v"}
+              llm:prefill_tokens_per_second:rate1m{backend="llamacpp",
+              accelerator="gpu-primary"}
             value: 29.999999999999993
           - labels: >-
               llm:prefill_tokens_per_second:rate1m{backend="llamacpp",
-              accelerator="gpu-secondary",model="l"}
+              accelerator="gpu-secondary"}
             value: 1.9999999999999998
           - labels: >-
               llm:prefill_tokens_per_second:rate1m{backend="router",model="cloud"}
             value: 9.999999999999998
           - labels: >-
               llm:prefill_tokens_per_second:rate1m{backend="router",
-              accelerator="mac-primary",model="mlx-community/Qwen3.8-27B-4bit"}
+              accelerator="mac-primary",model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp"}
             value: 1.9999999999999998
 
   - name: rate handles counter resets before aggregation
     interval: 15s
     input_series:
       - series: >-
-          vllm:generation_tokens_total{job="llm_gpu_engine",model_name="v"}
+          llamacpp:tokens_predicted_total{job="llm_gpu_engine",guest="v"}
         values: '0 30 60 15 45'
     promql_expr_test:
       - expr: llm:decode_tokens_per_second:rate1m
         eval_time: 1m
         exp_samples:
           - labels: >-
-              llm:decode_tokens_per_second:rate1m{backend="vllm",
-              accelerator="gpu-primary",model="v"}
+              llm:decode_tokens_per_second:rate1m{backend="llamacpp",
+              accelerator="gpu-primary"}
             value: 1.6666666666666667
 
   - name: idle tokens remain zero and absent engines remain absent
     interval: 15s
     input_series:
       - series: >-
-          llamacpp:tokens_predicted_total{job="llm_gpu_engine",model_name="l"}
+          llamacpp:tokens_predicted_total{job="llm_gpu_engine",guest="l",
+          accelerator="gpu-secondary"}
         values: '0x20'
     promql_expr_test:
       - expr: llm:decode_tokens_per_second:rate1m
@@ -158,7 +153,7 @@ tests:
         exp_samples:
           - labels: >-
               llm:decode_tokens_per_second:rate1m{backend="llamacpp",
-              accelerator="gpu-secondary",model="l"}
+              accelerator="gpu-secondary"}
             value: 0
       - expr: llm:prefill_tokens_per_second:rate1m
         eval_time: 5m

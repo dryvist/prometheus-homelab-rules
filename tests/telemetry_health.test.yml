@@ -60,13 +60,13 @@ tests:
   - name: age uses sample timestamps and the oldest visible target
     interval: 15s
     input_series:
-      - series: 'vllm:num_requests_running{model_name="a", instance="a"}'
+      - series: 'llamacpp:requests_processing{guest="a", instance="a"}'
         values: '0 _ _ _ _'
-      - series: 'vllm:num_requests_running{model_name="b", instance="b"}'
+      - series: 'llamacpp:requests_processing{guest="b", instance="b"}'
         values: '9 9 9 9 _'
-      - series: 'llamacpp:requests_processing{model_name="embed"}'
+      - series: 'llamacpp:requests_processing{guest="embed"}'
         values: '0 _ _ _ _'
-      - series: 'llamacpp:requests_processing{model_name="classify"}'
+      - series: 'llamacpp:requests_processing{guest="classify"}'
         values: '1 1 1 _ _'
       - series: 'litellm_in_flight_requests{model="a", team="test"}'
         values: '0 0 _ _ _'
@@ -80,8 +80,6 @@ tests:
       - expr: telemetry:source_age_seconds
         eval_time: 1m
         exp_samples:
-          - labels: 'telemetry:source_age_seconds{source="vllm"}'
-            value: 60
           - labels: 'telemetry:source_age_seconds{source="llamacpp"}'
             value: 60
           - labels: 'telemetry:source_age_seconds{source="litellm"}'
@@ -148,7 +146,7 @@ tests:
   - name: explicitly stale inputs disappear
     interval: 15s
     input_series:
-      - series: vllm:num_requests_running
+      - series: llamacpp:requests_processing
         values: '0 stale'
       - series: traces_span_metrics_calls_total
         values: '0 stale'

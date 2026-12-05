@@ -18,11 +18,6 @@ groups:
 
       # Worst age across visible targets; missing sources stay absent.
       - record: telemetry:source_age_seconds
-        expr: max(time() - timestamp(vllm:num_requests_running))
-        labels:
-          source: vllm
-
-      - record: telemetry:source_age_seconds
         expr: max(time() - timestamp(llamacpp:requests_processing))
         labels:
           source: llamacpp

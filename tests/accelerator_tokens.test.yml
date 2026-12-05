@@ -9,13 +9,13 @@ tests:
   - name: router attribution covers the Studio's MLX lane without duplicating engine tokens
     interval: 1m
     input_series:
-      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
         values: '0+60000x60'
       - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary"}'
         values: '0+2460x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen3.8-27B-4bit", team="tier-0"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-0"}'
         values: '0x55 1200+1200x4'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen3.8-27B-4bit", team="tier-2"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-2"}'
         values: '0x55 1260+1260x4'
       - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="gpu-primary", model="model-a"}'
         values: '0+60000x60'
@@ -25,7 +25,7 @@ tests:
         values: '0+2460x60'
       - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="cloud", model="model-b"}'
         values: '0+2460x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen3.8-27B-4bit", team="litellm-internal-health-check"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="litellm-internal-health-check"}'
         values: '0+6000x60'
     promql_expr_test:
       - expr: accelerator:token_utilization:ratio
@@ -41,25 +41,25 @@ tests:
   - name: source labels survive aggregation and engine changes
     interval: 1m
     input_series:
-      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary", model="a"}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary", model="a"}'
         values: '0+30000x60'
-      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary", model="b"}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary", model="b"}'
         values: '0+24000x60'
       - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary", model="c"}'
         values: '0+6000x60'
-      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-secondary", model="d"}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary", model="d"}'
         values: '0+600x60'
       - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary", model="e"}'
         values: '0+1860x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-primary", model="mlx-community/Qwen3.8-27B-4bit", team="tier-0"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-primary", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-0"}'
         values: '0+1200x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-primary", model="mlx-community/Qwen3.8-27B-4bit", team="tier-2"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-primary", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-2"}'
         values: '0+1260x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-primary", model="mlx-community/Qwen3.8-27B-4bit", team="litellm-internal-health-check"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-primary", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="litellm-internal-health-check"}'
         values: '0+6000x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-secondary", model="mlx-community/Qwen3.8-27B-4bit", team="tier-0"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-secondary", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-0"}'
         values: '0+4920x60'
-      - series: 'vllm:generation_tokens_total{job="other", accelerator="gpu-primary"}'
+      - series: 'llamacpp:tokens_predicted_total{job="other", accelerator="gpu-primary"}'
         values: '0+6000x60'
       - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="gpu-primary", model="other", team="tier-0"}'
         values: '0+6000x60'
@@ -97,7 +97,7 @@ tests:
   - name: router literal None accelerator label maps to mac-primary
     interval: 1m
     input_series:
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen3.8-27B-4bit", team="tier-0", accelerator="None"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-0", accelerator="None"}'
         values: '0+2460x60'
     promql_expr_test:
       - expr: accelerator:generation_tokens_per_second:rate1h
@@ -111,16 +111,16 @@ tests:
           - labels: 'accelerator:token_utilization:ratio{accelerator="mac-primary"}'
             value: 1
 
-  - name: unlabeled sources retain their default accelerator
+  - name: unlabeled engine sources default primary and labeled sources retain their accelerator
     interval: 1m
     input_series:
-      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", model="a"}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", model="a"}'
         values: '0+33240x60'
-      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", model="b"}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", model="b"}'
         values: '0+26760x60'
-      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator=""}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary"}'
         values: '0+2460x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen3.8-27B-4bit", team="tier-1"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-1"}'
         values: '0+2460x60'
       - series: 'litellm_output_tokens_metric_total{job="llm_router", model="other", team="tier-1"}'
         values: '0+2460x60'
@@ -138,11 +138,11 @@ tests:
   - name: idle sources report zero utilization
     interval: 1m
     input_series:
-      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
         values: '0x60'
       - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary"}'
         values: '0x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-primary", model="mlx-community/Qwen3.8-27B-4bit", team="tier-0"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", accelerator="mac-primary", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-0"}'
         values: '0x60'
     promql_expr_test:
       - expr: accelerator:token_utilization:ratio
@@ -158,7 +158,7 @@ tests:
   - name: health checks alone do not create utilization
     interval: 1m
     input_series:
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen3.8-27B-4bit", team="litellm-internal-health-check"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="litellm-internal-health-check"}'
         values: '0+2460x60'
     promql_expr_test:
       - expr: accelerator:generation_tokens_per_second:rate1h
@@ -171,11 +171,11 @@ tests:
   - name: an absent ceiling yields no ratio series
     interval: 1m
     input_series:
-      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+      - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
         values: '0+60000x60'
       - series: 'llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary"}'
         values: '0+2460x60'
-      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen3.8-27B-4bit", team="tier-0"}'
+      - series: 'litellm_output_tokens_metric_total{job="llm_router", model="mlx-community/Qwen4-35B-A3B-oQ6e-mtp", team="tier-0"}'
         values: '0+2460x60'
     promql_expr_test:
       - expr: accelerator:generation_tokens_per_second:rate1h
@@ -198,9 +198,9 @@ tests:
   - name: prompt cache rate is cached prompt tokens over received prompt tokens
     interval: 1m
     input_series:
-      - series: 'vllm:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+      - series: 'llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
         values: '0+60000x60'
-      - series: 'vllm:prompt_tokens_cached_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+      - series: 'llamacpp:prompt_tokens_cached_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
         values: '0+48000x60'
     promql_expr_test:
       - expr: accelerator:prompt_cache_hit:ratio
@@ -212,9 +212,9 @@ tests:
   - name: prompt cache rate is absent, not zero, when no prompt tokens arrive
     interval: 1m
     input_series:
-      - series: 'vllm:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+      - series: 'llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
         values: '0x60'
-      - series: 'vllm:prompt_tokens_cached_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+      - series: 'llamacpp:prompt_tokens_cached_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
         values: '0x60'
     promql_expr_test:
       - expr: accelerator:prompt_cache_hit:ratio
