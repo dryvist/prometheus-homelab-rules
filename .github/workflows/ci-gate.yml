@@ -1,0 +1,27 @@
+# The shared organization gate, which reports `gate / Merge Gate`, running this repository's rule tests.
+name: CI Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  gate:
+    permissions:
+      contents: read
+      pull-requests: read
+      # The shared gate's watchdog cancels queued jobs through the Actions API.
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      test_command: |
+        # renovate: datasource=docker depName=prom/prometheus
+        PROMETHEUS_VERSION="v3.12.0"
+        docker run --rm -v "$PWD:/work:ro" -w /work --entrypoint sh "prom/prometheus:$PROMETHEUS_VERSION" \
+          -c 'promtool check rules rules/*.yml && promtool test rules tests/*.yml'
