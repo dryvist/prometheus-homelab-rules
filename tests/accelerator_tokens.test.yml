@@ -195,11 +195,11 @@ tests:
           - labels: '{accelerator="gpu-secondary"}'
             value: 1
 
-  - name: prompt cache rate is cached prompt tokens over received prompt tokens
+  - name: prompt cache rate is cached prompt tokens over cached plus evaluated prompt tokens
     interval: 1m
     input_series:
       - series: 'llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
-        values: '0+60000x60'
+        values: '0+12000x60'
       - series: 'llamacpp:prompt_tokens_cached_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
         values: '0+48000x60'
     promql_expr_test:
