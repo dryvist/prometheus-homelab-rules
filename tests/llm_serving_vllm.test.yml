@@ -1,0 +1,53 @@
+---
+# Run with: promtool test rules tests/llm_serving_vllm.test.yml
+rule_files:
+  - ../rules/llm_serving_tokens.yml
+  - ../rules/llm_serving_state.yml
+  - ../rules/accelerator_tokens.yml
+evaluation_interval: 15s
+fuzzy_compare: true
+tests:
+  - name: gpu-primary token, state and cache rules read vLLM series
+    interval: 15s
+    input_series:
+      - series: 'vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+        values: '0+150x400'
+      - series: 'vllm:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+        values: '0+1500x400'
+      - series: 'vllm:prompt_tokens_cached_total{job="llm_gpu_engine", accelerator="gpu-primary"}'
+        values: '0+1200x400'
+      - series: 'vllm:num_requests_running{job="llm_gpu_engine", accelerator="gpu-primary"}'
+        values: '7x400'
+      - series: 'vllm:num_requests_waiting{job="llm_gpu_engine", accelerator="gpu-primary"}'
+        values: '2x400'
+    promql_expr_test:
+      - expr: llm:decode_tokens_per_second:rate1m{backend="vllm"}
+        eval_time: 90m
+        exp_samples:
+          - labels: 'llm:decode_tokens_per_second:rate1m{accelerator="gpu-primary", backend="vllm"}'
+            value: 10
+      - expr: llm:prefill_tokens_per_second:rate1m{backend="vllm"}
+        eval_time: 90m
+        exp_samples:
+          - labels: 'llm:prefill_tokens_per_second:rate1m{accelerator="gpu-primary", backend="vllm"}'
+            value: 20
+      - expr: llm:requests_running{backend="vllm"}
+        eval_time: 90m
+        exp_samples:
+          - labels: 'llm:requests_running{accelerator="gpu-primary", backend="vllm"}'
+            value: 7
+      - expr: llm:requests_waiting{backend="vllm"}
+        eval_time: 90m
+        exp_samples:
+          - labels: 'llm:requests_waiting{accelerator="gpu-primary", backend="vllm"}'
+            value: 2
+      - expr: accelerator:prompt_cache_hit:ratio
+        eval_time: 90m
+        exp_samples:
+          - labels: 'accelerator:prompt_cache_hit:ratio{accelerator="gpu-primary"}'
+            value: 0.8
+      - expr: accelerator:generation_tokens_per_second:rate1h
+        eval_time: 90m
+        exp_samples:
+          - labels: 'accelerator:generation_tokens_per_second:rate1h{accelerator="gpu-primary"}'
+            value: 10
