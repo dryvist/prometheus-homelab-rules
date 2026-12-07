@@ -16,6 +16,14 @@ groups:
 
       - record: llm:requests_running
         expr: |
+          sum by (accelerator) (
+            vllm:num_requests_running{job="llm_gpu_engine"}
+          )
+        labels:
+          backend: vllm
+
+      - record: llm:requests_running
+        expr: |
           sum by (accelerator, model) (
             label_replace(label_join(
               litellm_in_flight_requests{
@@ -38,6 +46,14 @@ groups:
           )
         labels:
           backend: llamacpp
+
+      - record: llm:requests_waiting
+        expr: |
+          sum by (accelerator) (
+            vllm:num_requests_waiting{job="llm_gpu_engine"}
+          )
+        labels:
+          backend: vllm
 
       - record: llm:requests_per_second:rate1m
         expr: |

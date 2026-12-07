@@ -23,6 +23,11 @@ groups:
           source: llamacpp
 
       - record: telemetry:source_age_seconds
+        expr: max(time() - timestamp(vllm:num_requests_running))
+        labels:
+          source: vllm
+
+      - record: telemetry:source_age_seconds
         expr: max(time() - timestamp(litellm_in_flight_requests))
         labels:
           source: litellm

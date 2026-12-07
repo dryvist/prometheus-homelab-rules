@@ -1,0 +1,46 @@
+---
+# Per-stream decode speed: tokens per second one stream receives while it generates.
+# vLLM: inverse of the mean inter-token latency. llama.cpp: generated tokens over generation seconds.
+# No traffic in the window gives no sample, so an idle accelerator never alerts.
+# The floors are per-stream speeds under normal concurrent load, not single-stream maxima.
+groups:
+  - name: llm-serving-decode-speed
+    interval: 1m
+    rules:
+      - record: llm:stream_decode_tokens_per_second:rate10m
+        expr: |
+          1 / (
+            sum by (accelerator) (rate(vllm:inter_token_latency_seconds_sum{job="llm_gpu_engine"}[10m]))
+            / sum by (accelerator) (rate(vllm:inter_token_latency_seconds_count{job="llm_gpu_engine"}[10m]))
+          )
+        labels:
+          backend: vllm
+
+      - record: llm:stream_decode_tokens_per_second:rate10m
+        expr: |
+          sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine"}[10m]))
+          / sum by (accelerator) (rate(llamacpp:tokens_predicted_seconds_total{job="llm_gpu_engine"}[10m]))
+        labels:
+          backend: llamacpp
+
+      - record: llm:stream_decode_floor_tokens_per_second
+        expr: vector(20)
+        labels:
+          accelerator: gpu-primary
+
+      - record: llm:stream_decode_floor_tokens_per_second
+        expr: vector(40)
+        labels:
+          accelerator: gpu-secondary
+
+      - alert: LLMStreamDecodeSpeedLow
+        expr: |
+          llm:stream_decode_tokens_per_second:rate10m
+          < on (accelerator) group_left ()
+          llm:stream_decode_floor_tokens_per_second
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.accelerator }} decodes below its per-stream floor"
+          description: "The 10-minute per-stream decode speed (llm:stream_decode_tokens_per_second:rate10m) for {{ $labels.accelerator }} is {{ $value | printf \"%.1f\" }} tokens per second, below llm:stream_decode_floor_tokens_per_second."

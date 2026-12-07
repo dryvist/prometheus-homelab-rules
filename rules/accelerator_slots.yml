@@ -103,7 +103,7 @@ groups:
       - record: accelerator:slot_duty_cycle:ratio
         expr: |
           sum by (accelerator) (
-            llamacpp:requests_processing{job="llm_gpu_engine", accelerator="gpu-primary"}
+            vllm:num_requests_running{job="llm_gpu_engine", accelerator="gpu-primary"}
           )
           / on (accelerator)
           accelerator:serving_slots
@@ -185,8 +185,8 @@ groups:
       # Total tokens per second (prompt plus generated) per lane.
       - record: accelerator:total_tokens_per_second:rate1h
         expr: |
-          (sum by (accelerator) (rate(llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[1h]))
-            + sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary"}[1h])))
+          (sum by (accelerator) (rate(vllm:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[1h]))
+            + sum by (accelerator) (rate(vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[1h])))
           or
           (sum by (accelerator) (rate(llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-secondary"}[1h]))
             + sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary"}[1h])))
@@ -196,8 +196,8 @@ groups:
 
       - record: accelerator:total_tokens_per_second:rate4h
         expr: |
-          (sum by (accelerator) (rate(llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[4h]))
-            + sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary"}[4h])))
+          (sum by (accelerator) (rate(vllm:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[4h]))
+            + sum by (accelerator) (rate(vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[4h])))
           or
           (sum by (accelerator) (rate(llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-secondary"}[4h]))
             + sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary"}[4h])))
@@ -207,8 +207,8 @@ groups:
 
       - record: accelerator:total_tokens_per_second:rate12h
         expr: |
-          (sum by (accelerator) (rate(llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[12h]))
-            + sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary"}[12h])))
+          (sum by (accelerator) (rate(vllm:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[12h]))
+            + sum by (accelerator) (rate(vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[12h])))
           or
           (sum by (accelerator) (rate(llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-secondary"}[12h]))
             + sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary"}[12h])))
@@ -218,8 +218,8 @@ groups:
 
       - record: accelerator:total_tokens_per_second:rate24h
         expr: |
-          (sum by (accelerator) (rate(llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[24h]))
-            + sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-primary"}[24h])))
+          (sum by (accelerator) (rate(vllm:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[24h]))
+            + sum by (accelerator) (rate(vllm:generation_tokens_total{job="llm_gpu_engine", accelerator="gpu-primary"}[24h])))
           or
           (sum by (accelerator) (rate(llamacpp:prompt_tokens_total{job="llm_gpu_engine", accelerator="gpu-secondary"}[24h]))
             + sum by (accelerator) (rate(llamacpp:tokens_predicted_total{job="llm_gpu_engine", accelerator="gpu-secondary"}[24h])))
