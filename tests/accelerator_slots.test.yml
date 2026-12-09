@@ -21,6 +21,19 @@ tests:
         values: '2x5'
       - series: 'llm_serving_declared_context_tokens_per_slot{accelerator="gpu-secondary", profile="qwen3-coder", engine="vllm"}'
         values: '16384x5'
+      # Unrelated and partial lane names must not create profile outputs.
+      - series: 'llm_serving_declared_slots{accelerator="gpu-other"}'
+        values: '100x5'
+      - series: 'llm_serving_declared_context_tokens_per_slot{accelerator="gpu-other"}'
+        values: '262144x5'
+      - series: 'llm_serving_declared_slots{accelerator="gpu-primary-extra"}'
+        values: '100x5'
+      - series: 'llm_serving_declared_context_tokens_per_slot{accelerator="gpu-primary-extra"}'
+        values: '262144x5'
+      - series: 'llm_serving_declared_slots{accelerator="extra-gpu-secondary"}'
+        values: '100x5'
+      - series: 'llm_serving_declared_context_tokens_per_slot{accelerator="extra-gpu-secondary"}'
+        values: '262144x5'
     promql_expr_test:
       - expr: accelerator:serving_slots
         eval_time: 1m
@@ -87,6 +100,13 @@ tests:
         values: '0.25x5'
       - series: 'macmon_gpu_active_ratio{job="macmon", accelerator="mac-secondary"}'
         values: '0.25x5'
+      # Only the two configured Mac lanes contribute proxy duty cycles.
+      - series: 'macmon_gpu_active_ratio{job="macmon", accelerator="mac-other"}'
+        values: '1x5'
+      - series: 'macmon_gpu_active_ratio{job="macmon", accelerator="mac-primary-extra"}'
+        values: '1x5'
+      - series: 'macmon_gpu_active_ratio{job="macmon", accelerator="extra-mac-secondary"}'
+        values: '1x5'
     promql_expr_test:
       - expr: accelerator:slot_duty_cycle:ratio
         eval_time: 5m
