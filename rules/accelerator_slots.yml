@@ -26,15 +26,8 @@ groups:
       # Serving configuration. GPU lanes read the declared serving profile;
       # the Mac lanes stay constants.
       - record: accelerator:serving_slots
-        expr: max by (accelerator) (llm_serving_declared_slots{accelerator="gpu-primary"})
+        expr: max by (accelerator) (llm_serving_declared_slots{accelerator=~"gpu-primary|gpu-secondary"})
         labels:
-          accelerator: gpu-primary
-          provenance: profile
-
-      - record: accelerator:serving_slots
-        expr: max by (accelerator) (llm_serving_declared_slots{accelerator="gpu-secondary"})
-        labels:
-          accelerator: gpu-secondary
           provenance: profile
 
       - record: accelerator:serving_slots
@@ -50,15 +43,8 @@ groups:
           provenance: config
 
       - record: accelerator:context_tokens_per_slot
-        expr: max by (accelerator) (llm_serving_declared_context_tokens_per_slot{accelerator="gpu-primary"})
+        expr: max by (accelerator) (llm_serving_declared_context_tokens_per_slot{accelerator=~"gpu-primary|gpu-secondary"})
         labels:
-          accelerator: gpu-primary
-          provenance: profile
-
-      - record: accelerator:context_tokens_per_slot
-        expr: max by (accelerator) (llm_serving_declared_context_tokens_per_slot{accelerator="gpu-secondary"})
-        labels:
-          accelerator: gpu-secondary
           provenance: profile
 
       - record: accelerator:context_tokens_per_slot
@@ -124,16 +110,7 @@ groups:
         # No engine in-flight metric yet; the GPU active ratio stands in.
         expr: |
           avg by (accelerator) (
-            macmon_gpu_active_ratio{job="macmon", accelerator="mac-primary"}
-          )
-        labels:
-          provenance: proxy
-
-      - record: accelerator:slot_duty_cycle:ratio
-        # No engine in-flight metric yet; the GPU active ratio stands in.
-        expr: |
-          avg by (accelerator) (
-            macmon_gpu_active_ratio{job="macmon", accelerator="mac-secondary"}
+            macmon_gpu_active_ratio{job="macmon", accelerator=~"mac-primary|mac-secondary"}
           )
         labels:
           provenance: proxy
